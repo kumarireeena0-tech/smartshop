@@ -1,0 +1,12 @@
+# Passwords aur secret settings
+config/mail.php
+config/database.php
+
+# Private aur upload ki hui files
+storage/receipts/*
+storage/logs/*
+public/uploads/*
+
+# System files
+Thumbs.db
+.DS_Store
