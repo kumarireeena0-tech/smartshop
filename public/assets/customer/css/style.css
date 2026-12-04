@@ -1,0 +1,135 @@
+:root {
+    --ink: #1c1c1c;
+    --muted: #6b6b6b;
+    --accent: #1f3a5f;
+    --paper: #faf8f5;
+    --line: #e8e3da;
+    --font-body: 'Inter', sans-serif;
+    --font-head: 'Playfair Display', serif;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--paper);
+}
+
+h1, h2, h3, h4, .brand {
+    font-family: var(--font-head);
+}
+
+.topbar {
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.8rem;
+    padding: 0.4rem 0;
+}
+
+.site-nav {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 0.9rem 0;
+}
+
+.brand {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.site-nav .nav-link {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.site-nav .nav-link:hover {
+    color: var(--accent);
+}
+
+.btn-accent {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 0;
+    padding: 0.45rem 1.2rem;
+}
+
+.btn-accent:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.65rem;
+    border-radius: 50%;
+    min-width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.hero {
+    background: linear-gradient(120deg, #f3ece0 0%, #e8dcc6 100%);
+    padding: 5rem 0;
+}
+
+.hero-tag {
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.hero-title {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.15;
+    font-weight: 700;
+}
+
+.hero-title em {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.hero-text {
+    color: var(--muted);
+    max-width: 520px;
+    margin: 1rem 0 1.8rem;
+}
+
+.feature-strip {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+.feature-item i {
+    font-size: 1.6rem;
+    color: var(--accent);
+}
+
+.site-footer {
+    background: var(--ink);
+    color: #fff;
+}
+
+.footer-text {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.footer-link {
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+}
+
+.footer-link:hover {
+    color: var(--accent);
+}
+
+.footer-line {
+    border-color: rgba(255, 255, 255, 0.15);
+}
