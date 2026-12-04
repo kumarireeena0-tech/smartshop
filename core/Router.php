@@ -3,6 +3,13 @@
 class Router
 {
     private array $routes = [];
+    private string $prefix;
+
+    // $prefix: portal ka wo hissa jo address se hatana hai (admin ke liye '/admin')
+    public function __construct(string $prefix = '')
+    {
+        $this->prefix = rtrim($prefix, '/');
+    }
 
     public function get(string $path, $handler): void
     {
@@ -34,6 +41,11 @@ class Router
         if ($base !== '' && strpos($path, $base) === 0) {
             $path = substr($path, strlen($base));
         }
+
+        if ($this->prefix !== '' && ($path === $this->prefix || strpos($path, $this->prefix . '/') === 0)) {
+            $path = substr($path, strlen($this->prefix));
+        }
+
         $path = '/' . trim($path, '/');
 
         foreach ($this->routes as $route) {
@@ -44,7 +56,7 @@ class Router
             }
         }
 
-        $this->notFound();
+        $this->notFound('No route matched. Path seen by router: ' . $path);
     }
 
     // Handler ya chhota function hota hai, ya 'HomeController@index' jaisa text
@@ -57,17 +69,30 @@ class Router
 
         [$class, $action] = explode('@', $handler);
 
-        if (!class_exists($class) || !method_exists($class, $action)) {
-            $this->notFound();
+        if (!class_exists($class)) {
+            $this->notFound('Class not found: ' . $class);
+            return;
+        }
+
+        if (!method_exists($class, $action)) {
+            $this->notFound('Method not found: ' . $class . '::' . $action);
             return;
         }
 
         call_user_func_array([new $class(), $action], $params);
     }
 
-    private function notFound(): void
+    private function notFound(string $reason = ''): void
     {
         http_response_code(404);
         echo '404 - Page not found';
+
+        // Ye tafseel sirf debug mode mein dikhti hai, asli website par nahi
+        if ($reason !== '' && config('debug')) {
+            echo '<pre>' . e($reason)
+               . "\nURI: " . e($_SERVER['REQUEST_URI'])
+               . "\nSCRIPT: " . e($_SERVER['SCRIPT_NAME'])
+               . "\nROUTES: " . count($this->routes) . '</pre>';
+        }
     }
 }

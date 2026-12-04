@@ -64,3 +64,7 @@ function csrf_verify(): void
         exit('Session expire ho gaya. Page dobara kholein.');
     }
 }
+function admin_url(string $path = ''): string
+{
+    return url('admin/' . ltrim($path, '/'));
+}
