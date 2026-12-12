@@ -1,3 +1,9 @@
+/* ==========================================================
+   SmartShop Admin Panel - single stylesheet
+   Sections: 1. Variables  2. Base  3. Login  4. Shell
+   ========================================================== */
+
+/* ===== 1. Variables ===== */
 :root {
     --ink: #1c1c1c;
     --accent: #1f3a5f;
@@ -7,12 +13,14 @@
     --font-head: 'Playfair Display', serif;
 }
 
+/* ===== 2. Base ===== */
 body {
     font-family: var(--font-body);
     color: var(--ink);
     background: var(--paper);
 }
 
+/* ===== 3. Login ===== */
 .auth-wrap {
     min-height: 100vh;
     display: flex;
@@ -37,4 +45,143 @@ body {
     font-size: 1.9rem;
     color: var(--accent);
     margin-bottom: 0.2rem;
+}
+
+/* ===== 4. Shell: sidebar and topbar ===== */
+.admin-shell {
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    background: #10223a !important;
+    color: #fff;
+}
+
+.admin-sidebar .offcanvas-body {
+    padding: 0;
+}
+
+@media (min-width: 992px) {
+    .admin-sidebar {
+        flex: 0 0 260px !important;
+        width: 260px !important;
+    }
+}
+
+.sidebar-brand {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: #fff;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 1.1rem;
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    font-size: 0.92rem;
+}
+
+.sidebar-link i {
+    font-size: 1.05rem;
+}
+
+.sidebar-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.sidebar-link.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border-left-color: #fff;
+}
+
+.admin-main {
+    min-width: 0;
+}
+
+.admin-topbar {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 0.75rem 1.25rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.topbar-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.admin-content {
+    padding: 1.5rem;
+}
+
+/* ===== 5. Dashboard ===== */
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    height: 100%;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.1rem;
+}
+
+.stat-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8eef6;
+    color: var(--accent);
+    font-size: 1.3rem;
+}
+
+.stat-value {
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #6b6b6b;
+}
+
+.panel {
+    height: 100%;
+    background: #fff;
+    border: 1px solid var(--line);
+}
+
+.panel-head {
+    padding: 0.8rem 1.1rem;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.panel-body {
+    padding: 0.4rem 1.1rem 0.8rem;
+}
+
+.empty-note {
+    margin: 0;
+    padding: 1.2rem 0;
+    text-align: center;
+    color: #6b6b6b;
+    font-size: 0.88rem;
 }

@@ -4,6 +4,17 @@ class HomeController extends Controller
 {
     public function index(): void
     {
-        $this->view('home', ['title' => 'Home']);
+        $catalog = new Catalog();
+
+        $this->view('home', [
+            'title'      => 'Home',
+            'categories' => $catalog->categories(),
+            'sections'   => [
+                'Featured Products'   => $catalog->featured(),
+                'Latest Products'     => $catalog->latest(),
+                'Best Sellers'        => $catalog->bestSellers(),
+                'Discounted Products' => $catalog->discounted(),
+            ],
+        ]);
     }
 }

@@ -1,3 +1,10 @@
+/* ==========================================================
+   SmartShop Customer Portal - single stylesheet
+   Sections: Variables, Base, Header, Hero, Footer,
+             Storefront, Catalog, Product page
+   ========================================================== */
+
+/* ===== Variables ===== */
 :root {
     --ink: #1c1c1c;
     --muted: #6b6b6b;
@@ -6,8 +13,11 @@
     --line: #e8e3da;
     --font-body: 'Inter', sans-serif;
     --font-head: 'Playfair Display', serif;
+    --bs-link-color: #1f3a5f;
+    --bs-link-color-rgb: 31, 58, 95;
 }
 
+/* ===== Base ===== */
 body {
     font-family: var(--font-body);
     color: var(--ink);
@@ -18,6 +28,7 @@ h1, h2, h3, h4, .brand {
     font-family: var(--font-head);
 }
 
+/* ===== Header ===== */
 .topbar {
     background: var(--accent);
     color: #fff;
@@ -72,6 +83,8 @@ h1, h2, h3, h4, .brand {
     align-items: center;
     justify-content: center;
 }
+
+/* ===== Hero and feature strip ===== */
 .hero {
     background: linear-gradient(120deg, #f3ece0 0%, #e8dcc6 100%);
     padding: 5rem 0;
@@ -112,6 +125,7 @@ h1, h2, h3, h4, .brand {
     color: var(--accent);
 }
 
+/* ===== Footer ===== */
 .site-footer {
     background: var(--ink);
     color: #fff;
@@ -127,9 +141,326 @@ h1, h2, h3, h4, .brand {
 }
 
 .footer-link:hover {
-    color: var(--accent);
+    color: #fff;
 }
 
 .footer-line {
     border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== Storefront: sections, categories, product cards ===== */
+.section-block {
+    margin-top: 3rem;
+}
+
+.section-title {
+    font-weight: 700;
+    font-size: 1.6rem;
+    margin-bottom: 1.2rem;
+}
+
+.category-tile {
+    display: block;
+    background: #fff;
+    border: 1px solid var(--line);
+    text-align: center;
+    text-decoration: none;
+    color: var(--ink);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.category-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.1);
+    color: var(--accent);
+}
+
+.category-tile img,
+.category-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 120px;
+    object-fit: contain;
+    background: #fff;
+    font-size: 2rem;
+    color: var(--accent);
+}
+
+.category-name {
+    display: block;
+    padding: 0.7rem 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.product-card {
+    height: 100%;
+    background: #fff;
+    border: 1px solid var(--line);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.6rem 1.4rem rgba(0, 0, 0, 0.1);
+}
+
+.product-img-wrap {
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #fff;
+}
+
+.product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product-badge {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    background: #b3261e;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+}
+
+.product-body {
+    padding: 0.9rem 1rem 1rem;
+}
+
+.product-name {
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin: 0 0 0.3rem;
+}
+
+.product-name a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.product-name a:hover {
+    color: var(--accent);
+}
+
+.product-rating {
+    font-size: 0.82rem;
+    color: #c98a00;
+}
+
+.product-price strong {
+    color: var(--accent);
+    font-size: 1.05rem;
+}
+
+.old-price {
+    margin-left: 0.4rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-decoration: line-through;
+}
+
+/* ===== Catalog: filters, pagination, empty state ===== */
+.page-head {
+    padding: 1.8rem 0 1rem;
+}
+
+.breadcrumb-lite {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.breadcrumb-lite a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.breadcrumb-lite a:hover {
+    color: var(--accent);
+}
+
+.filter-box {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 1.1rem;
+}
+
+.filter-group {
+    margin-bottom: 1.1rem;
+}
+
+.filter-title {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.45rem;
+}
+
+.pagination .page-link {
+    color: var(--accent);
+    border-radius: 0;
+}
+
+.pagination .active .page-link {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.empty-state {
+    background: #fff;
+    border: 1px solid var(--line);
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.empty-state > i {
+    font-size: 2.4rem;
+    color: var(--accent);
+}
+
+/* ===== Product page ===== */
+.gallery-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    background: #fff;
+    border: 1px solid var(--line);
+    overflow: hidden;
+}
+
+.gallery-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.gallery-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.7rem;
+}
+
+.gallery-thumb {
+    width: 72px;
+    height: 72px;
+    padding: 0;
+    background: #fff;
+    border: 2px solid var(--line);
+    cursor: pointer;
+}
+
+.gallery-thumb.active {
+    border-color: var(--accent);
+}
+
+.gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detail-price {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.stars {
+    color: #c98a00;
+    white-space: nowrap;
+}
+
+.qty-box {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    background: #fff;
+}
+
+.qty-btn {
+    width: 40px;
+    border: 0;
+    background: #f1ede6;
+    font-size: 1.2rem;
+}
+
+.qty-input {
+    width: 60px;
+    border: 0;
+    text-align: center;
+    font-weight: 600;
+}
+
+.nav-tabs .nav-link {
+    color: var(--ink);
+    border-radius: 0;
+}
+
+.nav-tabs .nav-link.active {
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.tab-box {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 0;
+    padding: 1.4rem;
+}
+
+.review-item {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.review-item:last-child {
+    border-bottom: 0;
+}
+
+/* ===== Cart ===== */
+.cart-thumb {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid var(--line);
+}
+
+.cart-qty {
+    width: 76px;
+}
+
+.summary-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 1.4rem;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+}
+
+.summary-total {
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
+    font-weight: 700;
+    font-size: 1.15rem;
 }

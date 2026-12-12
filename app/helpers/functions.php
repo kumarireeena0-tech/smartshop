@@ -68,3 +68,27 @@ function admin_url(string $path = ''): string
 {
     return url('admin/' . ltrim($path, '/'));
 }
+// Ek baar dikhne wala message (jaise login ki galti)
+function flash(string $key, ?string $value = null): ?string
+{
+    if ($value !== null) {
+        $_SESSION['flash'][$key] = $value;
+        return null;
+    }
+    $message = $_SESSION['flash'][$key] ?? null;
+    unset($_SESSION['flash'][$key]);
+    return $message;
+}
+
+function admin_logged_in(): bool
+{
+    return !empty($_SESSION['admin_id']);
+}
+
+// Admin ka darban: login nahi to seedha login page par
+function require_admin(): void
+{
+    if (!admin_logged_in()) {
+        redirect('admin/login');
+    }
+}

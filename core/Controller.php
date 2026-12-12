@@ -19,13 +19,21 @@ abstract class Controller
             exit('View file nahi mili.');
         }
 
-        extract($data, EXTR_SKIP);
+        $content = $this->render($pageFile, $data);
+
+        echo $this->render($layoutFile, ['content' => $content] + $data);
+    }
+
+    // Alag function mein chalta hai, taake view ke variables (jaise $page)
+    // is class ke apne variables se kabhi takraein nahi
+    private function render(string $__file, array $__data): string
+    {
+        extract($__data, EXTR_SKIP);
 
         ob_start();
-        require $pageFile;
-        $content = ob_get_clean();
+        require $__file;
 
-        require $layoutFile;
+        return (string) ob_get_clean();
     }
 
     protected function json(array $data, int $status = 200): void

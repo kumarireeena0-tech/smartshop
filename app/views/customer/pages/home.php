@@ -1,3 +1,4 @@
+
 <section class="hero">
     <div class="container">
         <div class="row align-items-center">
@@ -43,3 +44,42 @@
         </div>
     </div>
 </section>
+
+<?php if (!empty($categories)): ?>
+    <section class="container section-block">
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="row g-3">
+            <?php foreach ($categories as $c): ?>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="<?= e(url('/products?category=' . urlencode($c['slug']))) ?>" class="category-tile">
+                        <?php if (!empty($c['image'])): ?>
+                            <img src="<?= e(url('uploads/categories/' . $c['image'])) ?>" alt="" loading="lazy">
+                        <?php else: ?>
+                            <span class="category-fallback"><i class="bi bi-tag"></i></span>
+                        <?php endif; ?>
+                        <span class="category-name"><?= e($c['name']) ?></span>
+                    </a>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </section>
+<?php endif; ?>
+
+<?php foreach ($sections as $heading => $items): ?>
+    <?php if (!empty($items)): ?>
+        <section class="container section-block">
+            <div class="d-flex justify-content-between align-items-end mb-3">
+                <h2 class="section-title mb-0"><?= e($heading) ?></h2>
+                <a href="<?= url('/products') ?>" class="small text-decoration-none">View all</a>
+            </div>
+            <div class="row g-3">
+                <?php foreach ($items as $p): ?>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <?php require APP_PATH . '/views/customer/partials/product_card.php'; ?>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </section>
+    <?php endif; ?>
+<?php endforeach; ?>
+
