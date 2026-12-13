@@ -1,4 +1,4 @@
-<<?php
+<?php
 
 $router->get('/', 'HomeController@index');
 
@@ -25,3 +25,20 @@ $router->get('/checkout', 'CheckoutController@index');
 $router->get('/checkout/delivery', 'CheckoutController@delivery');
 $router->post('/checkout', 'CheckoutController@place');
 $router->get('/order/placed/{number}', 'CheckoutController@placed');
+
+$router->get('/order/{number}/payment', 'PaymentController@show');
+$router->post('/order/{number}/payment', 'PaymentController@submit');
+
+$router->get('/account', 'AccountController@index');
+$router->get('/account/orders', 'AccountController@orders');
+$router->get('/account/orders/{number}', 'AccountController@order');
+$router->post('/account/orders/{number}/cancel', 'AccountController@cancel');
+$router->post('/account/orders/{number}/return', 'AccountController@returnRequest');
+$router->post('/account/orders/{number}/review', 'AccountController@review');
+$router->get('/account/profile', 'AccountController@profile');
+$router->post('/account/profile', 'AccountController@updateProfile');
+$router->post('/account/password', 'AccountController@updatePassword');
+$router->get('/account/addresses', 'AccountController@addresses');
+$router->post('/account/addresses', 'AccountController@addAddress');
+$router->post('/account/addresses/{id}/delete', 'AccountController@deleteAddress');
+$router->post('/account/addresses/{id}/default', 'AccountController@defaultAddress');

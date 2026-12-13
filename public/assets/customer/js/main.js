@@ -31,4 +31,30 @@ document.addEventListener('DOMContentLoaded', function () {
             qty.value = Math.max(min, Math.min(max, next));
         });
     });
+
+    // Checkout: shehar likhte hi delivery aur total badalna (asli hisaab server par hota hai)
+    var city = document.getElementById('city');
+
+    if (city && city.dataset.deliveryUrl) {
+        var timer = null;
+
+        var refresh = function () {
+            var url = city.dataset.deliveryUrl + '?city=' + encodeURIComponent(city.value.trim());
+
+            fetch(url, { headers: { 'Accept': 'application/json' } })
+                .then(function (response) { return response.json(); })
+                .then(function (d) {
+                    document.getElementById('deliveryText').textContent = d.delivery;
+                    document.getElementById('totalText').textContent = d.total;
+                    document.getElementById('deliveryNote').textContent = d.note;
+                })
+                .catch(function () { /* network masla ho to purani qeemat rehne dein */ });
+        };
+
+        city.addEventListener('input', function () {
+            clearTimeout(timer);
+            timer = setTimeout(refresh, 400);
+        });
+        city.addEventListener('change', refresh);
+    }
 });

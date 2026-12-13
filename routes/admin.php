@@ -23,3 +23,14 @@ $router->post('/products', 'AdminProductController@store');
 $router->get('/products/{id}/edit', 'AdminProductController@edit');
 $router->post('/products/{id}/update', 'AdminProductController@update');
 $router->post('/products/{id}/delete', 'AdminProductController@destroy');
+
+// Orders
+$router->get('/orders', 'AdminOrderController@index');
+$router->get('/orders/{id}', 'AdminOrderController@show');
+$router->post('/orders/{id}/status', 'AdminOrderController@update');
+
+// Payments
+$router->get('/payments', 'AdminPaymentController@index');
+$router->get('/payments/receipt/{id}', 'AdminPaymentController@receipt');
+$router->get('/payments/{id}', 'AdminPaymentController@show');
+$router->post('/payments/{id}/action', 'AdminPaymentController@update');

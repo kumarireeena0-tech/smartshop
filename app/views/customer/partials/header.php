@@ -38,7 +38,9 @@ $firstName = $loggedIn ? explode(' ', (string) ($_SESSION['user_name'] ?? ''))[0
                 </a>
 
                 <?php if ($loggedIn): ?>
-                    <span class="small d-none d-lg-inline">Hi, <?= e($firstName) ?></span>
+                    <a href="<?= url('/account/orders') ?>" class="small text-dark text-decoration-none">
+                        <i class="bi bi-person-circle me-1"></i>Hi, <?= e($firstName) ?>
+                    </a>
                     <form method="post" action="<?= url('/logout') ?>" class="m-0">
                         <?= csrf_field() ?>
                         <button type="submit" class="btn btn-accent btn-sm">Logout</button>
