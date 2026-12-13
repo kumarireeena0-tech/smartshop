@@ -1,4 +1,4 @@
-<?php
+<<?php
 
 $router->get('/', 'HomeController@index');
 
@@ -14,3 +14,14 @@ $router->get('/about', 'PageController@about');
 $router->get('/contact', 'PageController@contact');
 $router->post('/contact', 'PageController@send');
 $router->get('/page/{slug}', 'PageController@show');
+
+$router->get('/login', 'AuthController@showLogin');
+$router->post('/login', 'AuthController@login');
+$router->get('/register', 'AuthController@showRegister');
+$router->post('/register', 'AuthController@register');
+$router->post('/logout', 'AuthController@logout');
+
+$router->get('/checkout', 'CheckoutController@index');
+$router->get('/checkout/delivery', 'CheckoutController@delivery');
+$router->post('/checkout', 'CheckoutController@place');
+$router->get('/order/placed/{number}', 'CheckoutController@placed');

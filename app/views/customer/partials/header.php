@@ -1,3 +1,7 @@
+<?php
+$loggedIn  = !empty($_SESSION['user_id']);
+$firstName = $loggedIn ? explode(' ', (string) ($_SESSION['user_name'] ?? ''))[0] : '';
+?>
 <div class="topbar d-none d-md-block">
     <div class="container d-flex justify-content-between">
         <span><i class="bi bi-telephone me-1"></i><?= e(setting('business_phone')) ?></span>
@@ -32,8 +36,30 @@
                     <i class="bi bi-bag fs-5"></i>
                     <span class="cart-badge"><?= (int) ($_SESSION['cart_count'] ?? 0) ?></span>
                 </a>
-                <a href="<?= url('/login') ?>" class="btn btn-accent btn-sm">Login</a>
+
+                <?php if ($loggedIn): ?>
+                    <span class="small d-none d-lg-inline">Hi, <?= e($firstName) ?></span>
+                    <form method="post" action="<?= url('/logout') ?>" class="m-0">
+                        <?= csrf_field() ?>
+                        <button type="submit" class="btn btn-accent btn-sm">Logout</button>
+                    </form>
+                <?php else: ?>
+                    <a href="<?= url('/login') ?>" class="btn btn-accent btn-sm">Login</a>
+                    <a href="<?= url('/register') ?>" class="btn btn-outline-dark btn-sm rounded-0">Register</a>
+                <?php endif; ?>
             </div>
         </div>
     </div>
 </nav>
+
+<?php foreach (['success' => 'success', 'error' => 'danger'] as $key => $class): ?>
+    <?php $flash = flash($key); ?>
+    <?php if ($flash): ?>
+        <div class="container mt-3">
+            <div class="alert alert-<?= $class ?> alert-dismissible fade show mb-0" role="alert">
+                <?= e($flash) ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        </div>
+    <?php endif; ?>
+<?php endforeach; ?>
