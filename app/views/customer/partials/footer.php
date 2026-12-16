@@ -36,6 +36,7 @@ $whatsapp = preg_replace('/\D/', '', setting('whatsapp_number'));
                 <ul class="list-unstyled small">
                     <li><a class="footer-link" href="<?= url('/about') ?>">About Us</a></li>
                     <li><a class="footer-link" href="<?= url('/contact') ?>">Contact Us</a></li>
+                    <li><a class="footer-link" href="<?= url('/complaints') ?>">Complaints</a></li>
                     <li><a class="footer-link" href="<?= url('/page/privacy-policy') ?>">Privacy Policy</a></li>
                     <li><a class="footer-link" href="<?= url('/page/terms-conditions') ?>">Terms &amp; Conditions</a></li>
                     <li><a class="footer-link" href="<?= url('/page/shipping-policy') ?>">Shipping Policy</a></li>

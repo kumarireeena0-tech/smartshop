@@ -4,6 +4,7 @@ $router->get('/', 'HomeController@index');
 
 $router->get('/products', 'CatalogController@index');
 $router->get('/product/{slug}', 'CatalogController@show');
+$router->get('/quick/{slug}', 'QuickViewController@show');
 
 $router->get('/cart', 'CartController@index');
 $router->post('/cart/add', 'CartController@add');
@@ -42,3 +43,7 @@ $router->get('/account/addresses', 'AccountController@addresses');
 $router->post('/account/addresses', 'AccountController@addAddress');
 $router->post('/account/addresses/{id}/delete', 'AccountController@deleteAddress');
 $router->post('/account/addresses/{id}/default', 'AccountController@defaultAddress');
+
+$router->get('/complaints', 'ComplaintController@index');
+$router->post('/complaints', 'ComplaintController@store');
+$router->get('/complaints/{ticket}', 'ComplaintController@show');

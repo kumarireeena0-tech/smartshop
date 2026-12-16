@@ -7,9 +7,10 @@ $err     = fn(string $k) => isset($errors[$k]) ? '<div class="invalid-feedback d
 $label   = fn(string $s) => ucwords(str_replace('_', ' ', $s));
 $current = $section === 'order' ? 'orders' : $section;
 $menu    = [
-    'orders'    => ['bi-bag-check', 'My Orders', '/account/orders'],
-    'profile'   => ['bi-person', 'Profile and Password', '/account/profile'],
-    'addresses' => ['bi-geo-alt', 'Addresses', '/account/addresses'],
+    'orders'     => ['bi-bag-check', 'My Orders', '/account/orders'],
+    'profile'    => ['bi-person', 'Profile and Password', '/account/profile'],
+    'addresses'  => ['bi-geo-alt', 'Addresses', '/account/addresses'],
+    'complaints' => ['bi-exclamation-circle', 'Complaints', '/complaints'],
 ];
 ?>
 <section class="container page-head">

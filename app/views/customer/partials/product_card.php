@@ -20,14 +20,12 @@ $stock  = (int) $p['stock_quantity'];
         <?php endif; ?>
         <div class="product-price">
             <?php if ($onSale): ?>
-                <strong><?= e(money($sale)) ?></strong>
-                <span class="old-price"><?= e(money($price)) ?></span>
+                <strong><?= e(money($sale)) ?></strong> <span class="old-price"><?= e(money($price)) ?></span>
             <?php else: ?>
                 <strong><?= e(money($price)) ?></strong>
             <?php endif; ?>
         </div>
-        <div class="small <?= $stock > 0 ? 'text-success' : 'text-danger' ?>">
-            <?= $stock > 0 ? 'In stock' : 'Out of stock' ?>
-        </div>
+        <div class="small <?= $stock > 0 ? 'text-success' : 'text-danger' ?>"><?= $stock > 0 ? 'In stock' : 'Out of stock' ?></div>
+        <button type="button" class="btn btn-sm btn-outline-dark rounded-0 mt-2" data-quickview="<?= e(url('/quick/' . $p['slug'])) ?>" data-link="<?= e($link) ?>">Quick View</button>
     </div>
 </div>

@@ -1,0 +1,4 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(app|core|config|database|routes|storage|vendor|docs)(/|$) - [F,L]
+RewriteRule ^\.git - [F,L]

@@ -8,6 +8,7 @@ class HomeController extends Controller
 
         $this->view('home', [
             'title'      => 'Home',
+            'banners'    => (new Banner())->active(),
             'categories' => $catalog->categories(),
             'sections'   => [
                 'Featured Products'   => $catalog->featured(),

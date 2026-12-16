@@ -11,7 +11,14 @@ $firstName = $loggedIn ? explode(' ', (string) ($_SESSION['user_name'] ?? ''))[0
 
 <nav class="navbar navbar-expand-lg site-nav sticky-top">
     <div class="container">
-        <a class="navbar-brand brand" href="<?= url('/') ?>"><?= e(setting('site_name', 'SmartShop')) ?></a>
+        <a class="navbar-brand brand" href="<?= url('/') ?>">
+            <?php if (setting('site_logo') !== ''): ?>
+                <img src="<?= e(url('uploads/settings/' . setting('site_logo'))) ?>"
+                     alt="<?= e(setting('site_name', 'SmartShop')) ?>" height="36">
+            <?php else: ?>
+                <?= e(setting('site_name', 'SmartShop')) ?>
+            <?php endif; ?>
+        </a>
 
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
                 data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
